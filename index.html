@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vacunas Argentina 2026</title>
+<meta name="application-name" content="Vacunas 2026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vacunas 2026">
+<meta name="description" content="Calendario Nacional de Vacunación Argentina 2026 — Nombre comercial, laboratorio, dosis y vía de administración.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1d8a40">
+<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Vacunas%20Argentina%202026%22%2C%22short_name%22%3A%22Vacunas%202026%22%2C%22description%22%3A%22Calendario%20Nacional%20de%20Vacunaci%C3%B3n%20Argentina%202026%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%231d8a40%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20512%20512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27100%27%2520fill%3D%27%231d8a40%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27340%27%2520font-size%3D%27280%27%2520text-anchor%3D%27middle%27%253E%25F0%259F%2592%2589%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='80' fill='%231d8a40'/><text x='256' y='340' font-size='280' text-anchor='middle'>💉</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f5f7f5;
+  --surface:#ffffff;
+  --surface2:#f0f4f0;
+  --card:#ffffff;
+  --border:#dde8dd;
+  --green:#1d8a40;
+  --green-dim:#e6f4eb;
+  --yellow-dim:#fdf8e1;
+  --red:#c0392b;
+  --red-dim:#fdecea;
+  --blue:#1a6fa8;
+  --blue-dim:#e8f2fb;
+  --teal:#0e8a6e;
+  --orange:#c0621a;
+  --pink:#a03080;
+  --text:#1a2a1a;
+  --text2:#4a6a4a;
+  --text3:#8aaa8a;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;display:flex;align-items:center;gap:16px;height:64px;
+  box-shadow:0 1px 8px rgba(0,0,0,0.06);
+}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.logo-icon{width:36px;height:36px;background:var(--green);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.logo-text{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);line-height:1.1;}
+.logo-text span{color:var(--green);font-style:italic;}
+.logo-sub{font-size:10px;color:var(--text3);font-weight:300;letter-spacing:1px;}
+.search-wrap{flex:1;max-width:420px;position:relative;}
+.search-wrap input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 16px 10px 42px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s;}
+.search-wrap input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(29,138,64,0.1);background:#fff;}
+.search-wrap input::placeholder{color:var(--text3);}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px;pointer-events:none;}
+.header-right{margin-left:auto;}
+.nuevo-pill{background:var(--red-dim);border:1px solid rgba(192,57,43,0.4);color:var(--red);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:1px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+
+.app{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 64px);}
+
+.sidebar{border-right:1px solid var(--border);padding:20px 12px;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;background:var(--surface);}
+.sidebar::-webkit-scrollbar{width:4px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.sidebar-section{margin-bottom:24px;}
+.sidebar-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);padding:0 8px;margin-bottom:8px;}
+.group-btn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:10px;background:transparent;border:none;cursor:pointer;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:13px;text-align:left;transition:all .18s;}
+.group-btn:hover{background:var(--surface2);color:var(--text);}
+.group-btn.active{background:var(--green-dim);color:var(--green);font-weight:600;}
+.group-btn .ico{font-size:16px;flex-shrink:0;}
+.group-btn .cnt{margin-left:auto;background:var(--surface2);color:var(--text3);font-size:10px;font-weight:700;padding:1px 7px;border-radius:8px;}
+.group-btn.active .cnt{background:rgba(29,138,64,0.12);color:var(--green);}
+.via-btn{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;background:transparent;border:none;cursor:pointer;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;transition:all .18s;text-align:left;width:100%;}
+.via-btn:hover{background:var(--surface2);}
+.via-btn.active{color:var(--text);font-weight:600;}
+.via-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+.main{padding:28px 32px;background:var(--bg);}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.section-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.section-title{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);}
+.section-sub{font-size:13px;color:var(--text2);margin-top:2px;}
+.section-count{margin-left:auto;font-size:12px;color:var(--text2);background:var(--surface);padding:4px 12px;border-radius:20px;border:1px solid var(--border);}
+
+.stats-bar{display:flex;gap:14px;margin-bottom:24px;flex-wrap:wrap;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 20px;flex:1;min-width:110px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+.stat-num{font-family:'DM Serif Display',serif;font-size:32px;color:var(--green);line-height:1;}
+.stat-lbl{font-size:11px;color:var(--text2);margin-top:4px;}
+
+.novedades-banner{background:var(--red-dim);border:1px solid rgba(192,57,43,0.2);border-radius:16px;padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.nov-titulo{font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.nov-items{display:flex;gap:8px;flex-wrap:wrap;}
+.nov-tag{background:#fff;border:1px solid rgba(192,57,43,0.3);color:var(--red);font-size:11px;font-weight:600;padding:3px 10px;border-radius:8px;}
+
+.vacunas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;}
+
+.vac-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04);animation:fadeUp .3s ease both;}
+.vac-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-color,var(--green));opacity:0;transition:opacity .2s;}
+.vac-card:hover{border-color:var(--accent-color,var(--green));transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.1);}
+.vac-card:hover::before{opacity:1;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+.vac-edad{background:var(--surface2);border:1px solid var(--border);padding:3px 9px;border-radius:8px;font-size:10px;font-weight:600;color:var(--text2);white-space:nowrap;}
+.vac-nuevo{background:var(--red-dim);border:1px solid rgba(192,57,43,0.4);color:var(--red);font-size:9px;font-weight:700;padding:2px 7px;border-radius:6px;letter-spacing:.5px;}
+.vac-act{background:var(--blue-dim);border:1px solid rgba(26,111,168,0.3);color:var(--blue);font-size:9px;font-weight:700;padding:2px 7px;border-radius:6px;letter-spacing:.5px;}
+.vac-name{font-family:'DM Serif Display',serif;font-size:16px;color:var(--text);line-height:1.3;margin-bottom:4px;margin-top:8px;}
+.vac-comercial{font-size:12px;color:var(--text2);font-style:italic;margin-bottom:2px;}
+.vac-lab{font-size:11px;color:var(--text3);}
+.vac-footer{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap;}
+.vac-dosis{font-size:11px;color:var(--text2);flex:1;}
+.via-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:8px;border:1px solid;white-space:nowrap;}
+
+.empty{text-align:center;padding:80px 20px;color:var(--text3);}
+.empty-ico{font-size:48px;margin-bottom:12px;}
+
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.3);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:#fff;border:1px solid var(--border);border-radius:24px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:32px;transform:translateY(20px);transition:transform .25s;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.15);}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal::-webkit-scrollbar{width:4px;}
+.modal::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.modal-close{position:absolute;top:20px;right:20px;background:var(--surface2);border:1px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.modal-close:hover{background:var(--border);}
+.modal-grupo{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.modal-title{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);line-height:1.2;margin-bottom:16px;margin-top:6px;}
+.modal-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.modal-value{font-size:14px;color:var(--text2);line-height:1.6;}
+.modal-section{margin-bottom:18px;}
+.modal-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.modal-chip{background:var(--surface2);border:1px solid var(--border);padding:4px 12px;border-radius:8px;font-size:12px;color:var(--text2);}
+.modal-obs{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13px;color:var(--text2);line-height:1.7;font-style:italic;}
+.modal-divider{height:1px;background:var(--border);margin:18px 0;}
+
+@media(max-width:768px){.app{grid-template-columns:1fr;}.sidebar{display:none;}.main{padding:16px;}header{padding:0 16px;}.logo-sub{display:none;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-icon">💉</div>
+    <div>
+      <div class="logo-text">Vacunas <span>2026</span></div>
+      <div class="logo-sub">ARGENTINA · MINISTERIO DE SALUD</div>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar vacuna, laboratorio, edad…">
+  </div>
+  <div class="header-right">
+<div id="installBtn" style="display:none;align-items:center;gap:8px;background:#1d8a40;color:#fff;border:none;padding:8px 14px;border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;margin-left:8px;" onclick="this.click()">
+  📲 Instalar app
+</div>
+    <div class="nuevo-pill">★ NOVEDADES 2026</div>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Grupos etarios</div>
+      <button class="group-btn active" onclick="filterGroup('todos')" id="btn-todos"><span class="ico">📋</span> Todos <span class="cnt" id="cnt-todos">0</span></button>
+      <button class="group-btn" onclick="filterGroup('rn')" id="btn-rn"><span class="ico">👶</span> Recién Nacido <span class="cnt" id="cnt-rn">0</span></button>
+      <button class="group-btn" onclick="filterGroup('lactantes')" id="btn-lactantes"><span class="ico">🍼</span> Lactantes <span class="cnt" id="cnt-lactantes">0</span></button>
+      <button class="group-btn" onclick="filterGroup('infancia')" id="btn-infancia"><span class="ico">🧒</span> Infancia <span class="cnt" id="cnt-infancia">0</span></button>
+      <button class="group-btn" onclick="filterGroup('escolar')" id="btn-escolar"><span class="ico">📚</span> Escolar / Adolescencia <span class="cnt" id="cnt-escolar">0</span></button>
+      <button class="group-btn" onclick="filterGroup('adultos')" id="btn-adultos"><span class="ico">🧑</span> Adultos / ≥15 años <span class="cnt" id="cnt-adultos">0</span></button>
+      <button class="group-btn" onclick="filterGroup('embarazadas')" id="btn-embarazadas"><span class="ico">🤰</span> Embarazadas <span class="cnt" id="cnt-embarazadas">0</span></button>
+      <button class="group-btn" onclick="filterGroup('puerperas')" id="btn-puerperas"><span class="ico">🏥</span> Puérperas <span class="cnt" id="cnt-puerperas">0</span></button>
+      <button class="group-btn" onclick="filterGroup('salud')" id="btn-salud"><span class="ico">👨‍⚕️</span> Personal de Salud <span class="cnt" id="cnt-salud">0</span></button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Vía de administración</div>
+      <button class="via-btn active" onclick="filterVia('todas')" id="via-todas"><div class="via-dot" style="background:#8aaa8a"></div> Todas las vías</button>
+      <button class="via-btn" onclick="filterVia('IM')" id="via-IM"><div class="via-dot" style="background:#1a6fa8"></div> IM — Intramuscular</button>
+      <button class="via-btn" onclick="filterVia('SC')" id="via-SC"><div class="via-dot" style="background:#c0621a"></div> SC — Subcutánea</button>
+      <button class="via-btn" onclick="filterVia('ID')" id="via-ID"><div class="via-dot" style="background:#7b3fa0"></div> ID — Intradérmica</button>
+      <button class="via-btn" onclick="filterVia('VO')" id="via-VO"><div class="via-dot" style="background:#1d8a40"></div> VO — Vía oral</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Filtros especiales</div>
+      <button class="via-btn" onclick="filterEspecial('nuevo')" id="esp-nuevo"><div class="via-dot" style="background:#c0392b"></div> Solo novedades 2026</button>
+      <button class="via-btn" onclick="filterEspecial('riesgo')" id="esp-riesgo"><div class="via-dot" style="background:#b8860b"></div> Zonas de riesgo</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-lbl">Vacunas</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--red)">4</div><div class="stat-lbl">Novedades 2026</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#b8860b">9</div><div class="stat-lbl">Grupos etarios</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--teal)">8</div><div class="stat-lbl">Laboratorios</div></div>
+    </div>
+    <div class="novedades-banner" id="novedadesBanner">
+      <div>
+        <div class="nov-titulo">★ Novedades 2026</div>
+        <div class="nov-items">
+          <span class="nov-tag">VSR Abrysvo® embarazadas</span>
+          <span class="nov-tag">VCN20 reemplaza VCN13</span>
+          <span class="nov-tag">Hexavalente reemplaza Pentavalente</span>
+          <span class="nov-tag">2ª dosis Triple Viral adelantada</span>
+        </div>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-icon" id="sectionIcon" style="background:var(--green-dim)">📋</div>
+      <div>
+        <div class="section-title" id="sectionTitle">Todas las vacunas</div>
+        <div class="section-sub" id="sectionSub">Calendario Nacional de Vacunación Argentina 2026</div>
+      </div>
+      <div class="section-count" id="sectionCount">0 vacunas</div>
+    </div>
+    <div class="vacunas-grid" id="vacunasGrid"></div>
+    <div class="empty" id="emptyState" style="display:none"><div class="empty-ico">🔍</div><div>No se encontraron vacunas</div></div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid #dde8dd;background:#ffffff;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+  <div style="font-size:11px;color:#8aaa8a;">
+    Fuente: <strong style="color:#4a6a4a">argentina.gob.ar/salud/vacunas</strong> · Ministerio de Salud de la Nación · 2026
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <span style="font-size:11px;color:#8aaa8a;">Creada con IA por</span>
+    <span style="font-family:'DM Serif Display',serif;font-size:15px;color:#1d8a40;font-style:italic;font-weight:400;">Dalma Cersósimo</span>
+    <span style="font-size:11px;color:#8aaa8a;">· Farmacéutica ✦ 2026</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal"><button class="modal-close" onclick="closeModalBtn()">✕</button><div id="modalBody"></div></div>
+</div>
+
+<script>
+const vacunas=[
+  {id:1,grupo:'rn',grupNombre:'Recién Nacido',grupoIco:'👶',edad:'RN — antes del alta',nombre:'BCG',comercial:'BCG SSI®',laboratorio:'Statens Serum Institut',dosis:'Dosis única: 0,05 ml',via:'ID',color:'#1d8a40',obs:'Tercio superior brazo izquierdo. Previene formas graves de tuberculosis.',nuevo:false,riesgo:false},
+  {id:2,grupo:'rn',grupNombre:'Recién Nacido',grupoIco:'👶',edad:'RN — primeras 12 hs',nombre:'Hepatitis B neonatal',comercial:'Engerix-B® pediátrica / Recombivax HB®',laboratorio:'GSK / MSD',dosis:'0,5 ml en primeras 12 horas',via:'IM',color:'#1d8a40',obs:'En las primeras 12 horas de vida. Vasto lateral del muslo.',nuevo:false,riesgo:false},
+  {id:3,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'2 meses',nombre:'Hexavalente',comercial:'Hexaxim® / Infanrix Hexa®',laboratorio:'Sanofi / GSK',dosis:'Esquema: 2m · 4m · 6m · ref.15m · 0,5 ml',via:'IM',color:'#0e8a6e',obs:'DTP-Hib: Difteria, Tétanos, Tos Convulsa, H. influenzae b. + IPV tipo Salk. Reemplaza a la Pentavalente. Vasto lateral del muslo.',nuevo:false,riesgo:false,actualiz:true},
+  {id:4,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'2 meses',nombre:'Neumococo VCN20',comercial:'Prevenar 20®',laboratorio:'Pfizer',dosis:'Esquema: 2m · 4m · Refuerzo 12m · 0,5 ml',via:'IM',color:'#0e8a6e',obs:'VCN20 reemplaza a VCN13. Niños que iniciaron con VCN13 completan con VCN13 mientras haya disponibilidad, luego pasan a VCN20. Previene meningitis, neumonía y sepsis.',nuevo:false,riesgo:false,actualiz:true},
+  {id:5,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'2 · 4 meses',nombre:'Rotavirus',comercial:'Rotarix® / RotaTeq®',laboratorio:'GSK / MSD',dosis:'Rotarix: 2 dosis (2m+4m) · RotaTeq: 3 dosis (2m+4m+6m)',via:'VO',color:'#0e8a6e',obs:'La 1ª dosis antes de las 14 semanas y 6 días. La 2ª dosis antes de las 24 semanas. Rotarix termina a los 4 meses; RotaTeq tiene 3ª dosis a los 6m.',nuevo:false,riesgo:false},
+  {id:6,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'3 · 5 · 9 · 15 meses',nombre:'Meningococo ACYW',comercial:'Nimenrix® / Menveo®',laboratorio:'Pfizer / GSK',dosis:'4 dosis: 3m · 5m · 9m · 15m · 0,5 ml',via:'IM',color:'#0e8a6e',obs:'Vasto lateral del muslo en lactantes. Deltoides en mayores.',nuevo:false,riesgo:false},
+  {id:7,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'Desde 5 meses · anual',nombre:'Antigripal',comercial:'Vaxigrip Tetra® / Fluzactal® / Influvac®',laboratorio:'Sanofi / Sinergium / Abbott',dosis:'0,25 ml (6m–3 años) · 0,5 ml (≥3 años) · Anual',via:'IM',color:'#0e8a6e',obs:'Deberán recibir 2 dosis separadas al menos por 4 semanas si es la primera vez.',nuevo:false,riesgo:false},
+  {id:8,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'12 meses',nombre:'Triple Viral SRP — 1ª dosis',comercial:'M-M-R II® / Priorix®',laboratorio:'MSD / GSK',dosis:'1ª dosis: 0,5 ml',via:'SC',color:'#0e8a6e',obs:'Previene sarampión, rubéola y paperas. Deltoides o vasto lateral.',nuevo:false,riesgo:false},
+  {id:9,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'12 meses',nombre:'Hepatitis A',comercial:'Havrix® / Vaqta®',laboratorio:'GSK / MSD',dosis:'Dosis única: 0,5 ml',via:'IM',color:'#0e8a6e',obs:'Dosis única según calendario oficial 2026 (esquema monodosis desde 2012).',nuevo:false,riesgo:false},
+  {id:10,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'15–18 meses',nombre:'Triple Viral SRP — 2ª dosis adelantada',comercial:'M-M-R II® / Priorix®',laboratorio:'MSD / GSK',dosis:'2ª dosis: 0,5 ml',via:'SC',color:'#0e8a6e',obs:'Para nacidos desde 01/07/2024 se aplica a los 15–18 meses. Para nacidos en 2021/22/23 y 1er sem.2024 se aplica al cumplir 5 años.',nuevo:false,riesgo:false,actualiz:true},
+  {id:11,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'18 meses',nombre:'Varicela — 1ª dosis',comercial:'Varivax® / Varilrix®',laboratorio:'MSD / GSK',dosis:'1ª dosis: 0,5 ml · 2ª dosis a los 5 años',via:'SC',color:'#0e8a6e',obs:'Deltoides. 2ª dosis a los 5 años.',nuevo:false,riesgo:false},
+  {id:12,grupo:'lactantes',grupNombre:'Lactantes',grupoIco:'🍼',edad:'18 meses — zona riesgo',nombre:'Fiebre Amarilla — 1ª dosis',comercial:'Stamaril®',laboratorio:'Sanofi',dosis:'1ª dosis: 0,5 ml · Refuerzo a los 10 años',via:'SC',color:'#b8860b',obs:'Exclusivo zonas de riesgo. Refuerzo a los 11 años.',nuevo:false,riesgo:true},
+  {id:13,grupo:'infancia',grupNombre:'Infancia',grupoIco:'🧒',edad:'4 años',nombre:'Dengue QDENGA®',comercial:'QDENGA®',laboratorio:'Takeda',dosis:'2 dosis: 0,5 ml · Intervalo 3 meses',via:'SC',color:'#1a6fa8',obs:'2 dosis con intervalo de 3 meses.',nuevo:false,riesgo:false},
+  {id:14,grupo:'infancia',grupNombre:'Infancia',grupoIco:'🧒',edad:'5 años (ingreso escolar)',nombre:'Triple Viral SRP — 2ª dosis',comercial:'M-M-R II® / Priorix®',laboratorio:'MSD / GSK',dosis:'2ª dosis: 0,5 ml',via:'SC',color:'#1a6fa8',obs:'Para quienes nacieron en 2021, 2022, 2023 y primeros 6 meses de 2024.',nuevo:false,riesgo:false},
+  {id:15,grupo:'infancia',grupNombre:'Infancia',grupoIco:'🧒',edad:'5 años',nombre:'Varicela — 2ª dosis',comercial:'Varivax® / Varilrix®',laboratorio:'MSD / GSK',dosis:'2ª dosis: 0,5 ml',via:'SC',color:'#1a6fa8',obs:'—',nuevo:false,riesgo:false},
+  {id:16,grupo:'infancia',grupNombre:'Infancia',grupoIco:'🧒',edad:'5 años',nombre:'Triple Bacteriana Celular DTPc',comercial:'Adacel® / Boostrix®',laboratorio:'Sanofi / GSK',dosis:'Refuerzo: 0,5 ml',via:'IM',color:'#1a6fa8',obs:'DTPc previene difteria, tétanos y tos convulsa. Deltoides.',nuevo:false,riesgo:false},
+  {id:17,grupo:'escolar',grupNombre:'Escolar / Adolescencia',grupoIco:'📚',edad:'11 años',nombre:'Meningococo ACYW — dosis única',comercial:'Nimenrix® / Menactra®',laboratorio:'Pfizer / Sanofi',dosis:'Única dosis: 0,5 ml',via:'IM',color:'#c0621a',obs:'Varones y mujeres.',nuevo:false,riesgo:false},
+  {id:18,grupo:'escolar',grupNombre:'Escolar / Adolescencia',grupoIco:'📚',edad:'11 años',nombre:'Triple Bacteriana Acelular dTpa',comercial:'Boostrix® / Adacel®',laboratorio:'GSK / Sanofi',dosis:'Refuerzo: 0,5 ml',via:'IM',color:'#c0621a',obs:'dTpa previene difteria, tétanos y tos convulsa. Deltoides.',nuevo:false,riesgo:false},
+  {id:19,grupo:'escolar',grupNombre:'Escolar / Adolescencia',grupoIco:'📚',edad:'11 años',nombre:'Virus Papiloma Humano (VPH)',comercial:'Gardasil 9®',laboratorio:'MSD',dosis:'Única dosis: 0,5 ml',via:'IM',color:'#c0621a',obs:'Si no hubiera recibido 2 dosis de triple viral o 1+1 doble viral después del año de vida (nacidos post 1965). Varones y mujeres.',nuevo:false,riesgo:false},
+  {id:20,grupo:'escolar',grupNombre:'Escolar / Adolescencia',grupoIco:'📚',edad:'11 años',nombre:'Hepatitis B — completar',comercial:'Engerix-B® / Recombivax HB®',laboratorio:'GSK / MSD',dosis:'Completar esquema · 0,5 ml',via:'IM',color:'#c0621a',obs:'Si no hubiera recibido el esquema completo. 3 dosis: 0–1–6 meses.',nuevo:false,riesgo:false},
+  {id:21,grupo:'escolar',grupNombre:'Escolar / Adolescencia',grupoIco:'📚',edad:'11 años — zona riesgo',nombre:'Fiebre Amarilla — refuerzo',comercial:'Stamaril®',laboratorio:'Sanofi',dosis:'Refuerzo: 0,5 ml',via:'SC',color:'#b8860b',obs:'Residentes en zonas de riesgo. 10 años post 1ª dosis.',nuevo:false,riesgo:true},
+  {id:22,grupo:'adultos',grupNombre:'Adultos / ≥15 años',grupoIco:'🧑',edad:'≥ 15 años',nombre:'Hepatitis B — iniciar/completar',comercial:'Engerix-B® / Recombivax HB®',laboratorio:'GSK / MSD',dosis:'3 dosis 0–1–6m · 1 ml (adultos)',via:'IM',color:'#1d8a40',obs:'Si no hubiera recibido el esquema completo, deberá completarlo.',nuevo:false,riesgo:false},
+  {id:23,grupo:'adultos',grupNombre:'Adultos / ≥15 años',grupoIco:'🧑',edad:'Adultos · c/10 años',nombre:'Doble Bacteriana dT',comercial:'dT Biol® / dT Sinergium®',laboratorio:'Biol / Sinergium',dosis:'Refuerzo cada 10 años: 0,5 ml',via:'IM',color:'#1d8a40',obs:'dT previene difteria y tétanos. Deltoides.',nuevo:false,riesgo:false},
+  {id:24,grupo:'adultos',grupNombre:'Adultos / ≥15 años',grupoIco:'🧑',edad:'Adultos · anual',nombre:'Antigripal',comercial:'Vaxigrip Tetra® / Fluzactal®',laboratorio:'Sanofi / Sinergium',dosis:'Dosis anual: 0,5 ml',via:'IM',color:'#1d8a40',obs:'Recomendada en adultos de 65 años o más. También grupos de riesgo.',nuevo:false,riesgo:false},
+  {id:25,grupo:'adultos',grupNombre:'Adultos / ≥15 años',grupoIco:'🧑',edad:'≥ 65 años',nombre:'Neumococo VCN20',comercial:'Prevenar 20®',laboratorio:'Pfizer',dosis:'1 dosis única: 0,5 ml · Sin orden médica',via:'IM',color:'#1d8a40',obs:'1 dosis de VCN20. No requiere orden médica. Con antecedente de VCN13 previa, continuar con VCN20.',nuevo:false,riesgo:false,actualiz:true},
+  {id:26,grupo:'adultos',grupNombre:'Adultos / ≥15 años',grupoIco:'🧑',edad:'≥ 50 años',nombre:'Herpes Zóster',comercial:'Shingrix®',laboratorio:'GSK',dosis:'2 dosis: 0,5 ml · Intervalo 2–6 meses',via:'IM',color:'#1d8a40',obs:'2 dosis con intervalo de 2 a 6 meses.',nuevo:false,riesgo:false},
+  {id:27,grupo:'adultos',grupNombre:'Adultos / ≥15 años',grupoIco:'🧑',edad:'≥ 15 años',nombre:'Dengue QDENGA®',comercial:'QDENGA®',laboratorio:'Takeda',dosis:'2 dosis: 0,5 ml · Intervalo 3 meses',via:'SC',color:'#1d8a40',obs:'2 dosis con intervalo de 3 meses.',nuevo:false,riesgo:false},
+  {id:28,grupo:'adultos',grupNombre:'Adultos / ≥15 años',grupoIco:'🧑',edad:'2–59 años · zona riesgo',nombre:'Fiebre Hemorrágica Argentina',comercial:'Candid #1®',laboratorio:'INEVH / ANLIS (Argentina)',dosis:'Única dosis: 0,5 ml',via:'SC',color:'#b8860b',obs:'Exclusivo zonas de riesgo. Toda persona entre 2 y 59 años residente en zona de riesgo debe recibir 1 dosis. Consultar previamente contraindicaciones.',nuevo:false,riesgo:true},
+  {id:29,grupo:'embarazadas',grupNombre:'Embarazadas',grupoIco:'🤰',edad:'Cualquier trimestre',nombre:'Antigripal',comercial:'Vaxigrip Tetra® / Fluzactal®',laboratorio:'Sanofi / Sinergium',dosis:'1 dosis por embarazo: 0,5 ml',via:'IM',color:'#0e8a6e',obs:'En cada embarazo deberán recibir la vacuna antigripal en cualquier trimestre de la gestación. Deltoides.',nuevo:false,riesgo:false},
+  {id:30,grupo:'embarazadas',grupNombre:'Embarazadas',grupoIco:'🤰',edad:'Desde semana 20',nombre:'dTpa — Triple Bacteriana Acelular',comercial:'Adacel® / Boostrix®',laboratorio:'Sanofi / GSK',dosis:'1 dosis por embarazo: 0,5 ml',via:'IM',color:'#0e8a6e',obs:'Aplicar a partir de la semana 20 de gestación en cada embarazo independientemente del tiempo transcurrido desde la dosis previa. Deltoides.',nuevo:false,riesgo:false},
+  {id:31,grupo:'embarazadas',grupNombre:'Embarazadas',grupoIco:'🤰',edad:'Semanas 32 a 36,6',nombre:'VSR — Virus Sincicial Respiratorio',comercial:'Abrysvo®',laboratorio:'Pfizer',dosis:'Única dosis: 0,5 ml',via:'IM',color:'#c0392b',obs:'Se aplica entre las semanas 32 y 36,6 del embarazo durante la temporada de circulación del VSR. Previene bronquiolitis y neumonía en el recién nacido hasta los 6 meses de edad.',nuevo:true,riesgo:false},
+  {id:32,grupo:'embarazadas',grupNombre:'Embarazadas',grupoIco:'🤰',edad:'Solo sin esquema previo',nombre:'Hepatitis B',comercial:'Engerix-B®',laboratorio:'GSK',dosis:'1 ml · Solo sin esquema completo previo',via:'IM',color:'#0e8a6e',obs:'Solo si no hubiera recibido el esquema completo previamente.',nuevo:false,riesgo:false},
+  {id:33,grupo:'puerperas',grupNombre:'Puérperas',grupoIco:'🏥',edad:'Antes del alta',nombre:'Antigripal',comercial:'Vaxigrip Tetra® / Fluzactal®',laboratorio:'Sanofi / Sinergium',dosis:'1 dosis: 0,5 ml',via:'IM',color:'#a03080',obs:'Si no hubiesen recibido durante el embarazo, antes del egreso de la maternidad y hasta un máximo de diez días después del parto.',nuevo:false,riesgo:false},
+  {id:34,grupo:'puerperas',grupNombre:'Puérperas',grupoIco:'🏥',edad:'Antes del alta',nombre:'Triple Viral SRP — iniciar/completar',comercial:'M-M-R II® / Priorix®',laboratorio:'MSD / GSK',dosis:'0,5 ml · Antes del alta',via:'SC',color:'#a03080',obs:'Contraindicada durante el embarazo. Aplicar antes del alta hospitalaria.',nuevo:false,riesgo:false},
+  {id:35,grupo:'puerperas',grupNombre:'Puérperas',grupoIco:'🏥',edad:'Si no completó esquema',nombre:'Hepatitis B — completar',comercial:'Engerix-B®',laboratorio:'GSK',dosis:'1 ml · Completar esquema',via:'IM',color:'#a03080',obs:'Completar esquema si no lo hubiera recibido.',nuevo:false,riesgo:false},
+  {id:36,grupo:'salud',grupNombre:'Personal de Salud',grupoIco:'👨‍⚕️',edad:'Personal de Salud',nombre:'Hepatitis B — iniciar/completar',comercial:'Engerix-B® / Recombivax HB®',laboratorio:'GSK / MSD',dosis:'3 dosis 0–1–6m · 1 ml',via:'IM',color:'#1a6fa8',obs:'Control serológico post-vacunación recomendado.',nuevo:false,riesgo:false},
+  {id:37,grupo:'salud',grupNombre:'Personal de Salud',grupoIco:'👨‍⚕️',edad:'Personal de Salud',nombre:'Triple Viral SRP — iniciar/completar',comercial:'M-M-R II® / Priorix®',laboratorio:'MSD / GSK',dosis:'0,5 ml · 2 dosis si no completó',via:'SC',color:'#1a6fa8',obs:'Si no hubiera recibido dos dosis de triple viral o 1 dosis de triple viral + 1 dosis de doble viral.',nuevo:false,riesgo:false},
+  {id:38,grupo:'salud',grupNombre:'Personal de Salud',grupoIco:'👨‍⚕️',edad:'Personal de Salud',nombre:'dTpa — Triple Bacteriana Acelular',comercial:'Boostrix® / Adacel®',laboratorio:'GSK / Sanofi',dosis:'1 dosis: 0,5 ml · Revacunar c/5 años',via:'IM',color:'#1a6fa8',obs:'Personal de salud que asiste menores de 12 meses. Revacunar cada 5 años.',nuevo:false,riesgo:false},
+  {id:39,grupo:'salud',grupNombre:'Personal de Salud',grupoIco:'👨‍⚕️',edad:'Personal de Salud · anual',nombre:'Antigripal — anual',comercial:'Vaxigrip Tetra® / Fluzactal®',laboratorio:'Sanofi / Sinergium',dosis:'Dosis anual: 0,5 ml',via:'IM',color:'#1a6fa8',obs:'Obligatoria en contexto asistencial.',nuevo:false,riesgo:false},
+];
+
+let currentGroup='todos',currentVia='todas',currentEspecial=null,searchQuery='';
+
+const viaC={
+  IM:{bg:'rgba(26,111,168,0.1)',border:'rgba(26,111,168,0.4)',text:'#1a6fa8'},
+  SC:{bg:'rgba(192,98,26,0.1)',border:'rgba(192,98,26,0.4)',text:'#c0621a'},
+  ID:{bg:'rgba(123,63,160,0.1)',border:'rgba(123,63,160,0.4)',text:'#7b3fa0'},
+  VO:{bg:'rgba(29,138,64,0.1)',border:'rgba(29,138,64,0.4)',text:'#1d8a40'},
+};
+
+const gMeta={
+  todos:{icon:'📋',title:'Todas las vacunas',sub:'Calendario Nacional de Vacunación Argentina 2026',color:'rgba(29,138,64,0.1)'},
+  rn:{icon:'👶',title:'Recién Nacido',sub:'Vacunas antes del alta hospitalaria',color:'rgba(29,138,64,0.1)'},
+  lactantes:{icon:'🍼',title:'Lactantes',sub:'2 meses hasta 18 meses de edad',color:'rgba(14,138,110,0.1)'},
+  infancia:{icon:'🧒',title:'Infancia',sub:'2 años hasta 5 años (ingreso escolar)',color:'rgba(26,111,168,0.1)'},
+  escolar:{icon:'📚',title:'Escolar y Adolescencia',sub:'11 años y adolescentes',color:'rgba(192,98,26,0.1)'},
+  adultos:{icon:'🧑',title:'Adultos / ≥15 años',sub:'Desde los 15 años hasta adultos mayores',color:'rgba(29,138,64,0.1)'},
+  embarazadas:{icon:'🤰',title:'Embarazadas',sub:'Vacunas oficiales del Calendario Nacional 2026',color:'rgba(14,138,110,0.1)'},
+  puerperas:{icon:'🏥',title:'Puérperas',sub:'Vacunas antes del alta post-parto',color:'rgba(160,48,128,0.1)'},
+  salud:{icon:'👨‍⚕️',title:'Personal de Salud',sub:'Contexto asistencial',color:'rgba(26,111,168,0.1)'},
+};
+
+function getFiltered(){
+  return vacunas.filter(v=>{
+    if(currentGroup!=='todos'&&v.grupo!==currentGroup)return false;
+    if(currentVia!=='todas'&&v.via!==currentVia)return false;
+    if(currentEspecial==='nuevo'&&!v.nuevo)return false;
+    if(currentEspecial==='riesgo'&&!v.riesgo)return false;
+    if(searchQuery){
+      const q=searchQuery.toLowerCase();
+      return v.nombre.toLowerCase().includes(q)||v.comercial.toLowerCase().includes(q)||v.laboratorio.toLowerCase().includes(q)||v.edad.toLowerCase().includes(q)||v.grupNombre.toLowerCase().includes(q);
+    }
+    return true;
+  });
+}
+
+function render(){
+  const f=getFiltered();
+  const m=gMeta[currentGroup];
+  document.getElementById('sectionIcon').textContent=m.icon;
+  document.getElementById('sectionIcon').style.background=m.color;
+  document.getElementById('sectionTitle').textContent=searchQuery?`Resultados: "${searchQuery}"`:m.title;
+  document.getElementById('sectionSub').textContent=m.sub;
+  document.getElementById('sectionCount').textContent=`${f.length} vacuna${f.length!==1?'s':''}`;
+  document.getElementById('stat-total').textContent=f.length;
+  document.getElementById('novedadesBanner').style.display=(currentGroup==='todos'&&!searchQuery&&!currentEspecial)?'flex':'none';
+  const grid=document.getElementById('vacunasGrid');
+  const empty=document.getElementById('emptyState');
+  if(!f.length){grid.style.display='none';empty.style.display='block';return;}
+  grid.style.display='grid';empty.style.display='none';
+  grid.innerHTML=f.map((v,i)=>{
+    const vc=viaC[v.via];
+    return `<div class="vac-card" style="--accent-color:${v.color};animation-delay:${i*0.04}s" onclick="openModal(${v.id})">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="vac-edad">${v.grupoIco} ${v.edad}</span>
+        ${v.nuevo?'<span class="vac-nuevo">★ NUEVO</span>':''}
+        ${v.actualiz?'<span class="vac-act">Actualiz.</span>':''}
+        ${v.riesgo?'<span class="vac-act" style="background:rgba(184,134,11,0.1);border-color:rgba(184,134,11,0.4);color:#b8860b;">Zona riesgo</span>':''}
+      </div>
+      <div class="vac-name">${v.nombre}</div>
+      <div class="vac-comercial">${v.comercial}</div>
+      <div class="vac-lab">${v.laboratorio}</div>
+      <div class="vac-footer">
+        <div class="vac-dosis">${v.dosis}</div>
+        <span class="via-badge" style="background:${vc.bg};border-color:${vc.border};color:${vc.text}">${v.via}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateCounts(){
+  const gs=['todos','rn','lactantes','infancia','escolar','adultos','embarazadas','puerperas','salud'];
+  const s={g:currentGroup,v:currentVia,e:currentEspecial,q:searchQuery};
+  gs.forEach(g=>{currentGroup=g;currentVia='todas';currentEspecial=null;searchQuery='';document.getElementById(`cnt-${g}`).textContent=getFiltered().length;});
+  currentGroup=s.g;currentVia=s.v;currentEspecial=s.e;searchQuery=s.q;
+}
+
+function filterGroup(g){
+  currentGroup=g;currentEspecial=null;
+  document.querySelectorAll('.group-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`btn-${g}`).classList.add('active');
+  document.querySelectorAll('#esp-nuevo,#esp-riesgo').forEach(b=>b.classList.remove('active'));
+  render();
+}
+function filterVia(v){
+  currentVia=v;
+  document.querySelectorAll('.via-btn[id^="via-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`via-${v}`).classList.add('active');
+  render();
+}
+function filterEspecial(e){
+  const btn=document.getElementById(`esp-${e}`);
+  if(currentEspecial===e){currentEspecial=null;btn.classList.remove('active');}
+  else{
+    currentEspecial=e;
+    document.querySelectorAll('#esp-nuevo,#esp-riesgo').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentGroup='todos';
+    document.querySelectorAll('.group-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById('btn-todos').classList.add('active');
+  }
+  render();
+}
+document.getElementById('searchInput').addEventListener('input',function(){
+  searchQuery=this.value.trim();
+  if(searchQuery){currentGroup='todos';document.querySelectorAll('.group-btn').forEach(b=>b.classList.remove('active'));document.getElementById('btn-todos').classList.add('active');}
+  render();
+});
+
+function openModal(id){
+  const v=vacunas.find(x=>x.id===id);if(!v)return;
+  const vc=viaC[v.via];
+  document.getElementById('modalBody').innerHTML=`
+    <div class="modal-grupo" style="color:${v.color}">${v.grupoIco} ${v.grupNombre}</div>
+    <div class="modal-title">${v.nombre}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px">
+      ${v.nuevo?'<span class="vac-nuevo">★ NOVEDAD 2026</span>':''}
+      ${v.actualiz?'<span class="vac-act">Actualización 2026</span>':''}
+      ${v.riesgo?'<span class="vac-act" style="background:rgba(184,134,11,0.1);border-color:rgba(184,134,11,0.4);color:#b8860b;">★ Zona de riesgo</span>':''}
+    </div>
+    <div class="modal-section"><div class="modal-label">Nombre comercial</div><div class="modal-value" style="font-style:italic">${v.comercial}</div></div>
+    <div class="modal-section"><div class="modal-label">Laboratorio</div><div class="modal-value"><strong>${v.laboratorio}</strong></div></div>
+    <div class="modal-divider"></div>
+    <div class="modal-section"><div class="modal-label">Edad / Grupo</div><div class="modal-value">${v.edad}</div></div>
+    <div class="modal-section"><div class="modal-label">Dosis y esquema</div><div class="modal-value">${v.dosis}</div></div>
+    <div class="modal-section"><div class="modal-label">Vía de administración</div>
+      <div class="modal-chips">
+        <span class="via-badge" style="background:${vc.bg};border-color:${vc.border};color:${vc.text};font-size:13px;padding:6px 16px">${v.via}</span>
+        <span class="modal-chip">${v.via==='IM'?'Intramuscular':v.via==='SC'?'Subcutánea':v.via==='ID'?'Intradérmica':'Vía oral'}</span>
+      </div>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-section"><div class="modal-label">Observaciones oficiales</div><div class="modal-obs">${v.obs}</div></div>
+    <div style="margin-top:20px;padding:12px;background:rgba(29,138,64,0.06);border-radius:10px;border:1px solid rgba(29,138,64,0.2)">
+      <div style="font-size:10px;color:#8aaa8a;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Fuente oficial</div>
+      <div style="font-size:12px;color:#4a6a4a">argentina.gob.ar/salud/vacunas · 0800 222 1002 opción 5</div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalBtn();}
+function closeModalBtn(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalBtn();});
+
+updateCounts();
+render();
+</script>
+
+<script>
+// Registrar Service Worker para funcionamiento offline
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'vacunas-2026-v1';
+    const ASSETS = ['./', './index.html'];
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(caches.keys().then(keys =>
+        Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      ));
+      self.clients.claim();
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(
+        caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./')))
+      );
+    });
+  `;
+  const blob = new Blob([swCode], {type: 'application/javascript'});
+  const swURL = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swURL).then(() => {
+    console.log('SW registrado — app disponible offline');
+  }).catch(e => console.log('SW no disponible:', e));
+}
+
+// Banner "Agregar a pantalla de inicio" en Android
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Mostrar botón de instalación
+  const installBtn = document.getElementById('installBtn');
+  if (installBtn) {
+    installBtn.style.display = 'flex';
+    installBtn.addEventListener('click', () => {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        installBtn.style.display = 'none';
+        deferredPrompt = null;
+      });
+    });
+  }
+});
+window.addEventListener('appinstalled', () => {
+  const installBtn = document.getElementById('installBtn');
+  if (installBtn) installBtn.style.display = 'none';
+});
+</script>
+</body>
+</html>
